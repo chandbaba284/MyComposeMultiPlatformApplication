@@ -1,0 +1,21 @@
+CREATE TABLE Test (
+    id INTEGER NOT NULL PRIMARY KEY,
+    name TEXT,
+    status TEXT,
+    species TEXT,
+    type TEXT,
+    gender TEXT,
+    origin TEXT,
+    location TEXT,
+    image TEXT,
+    url TEXT,
+    created TEXT
+);
+
+insertOrReplace:
+REPLACE INTO Test(id, name, status, species, type, gender, origin, location, image, url, created)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+-- Query all results
+
+selectAll:
+SELECT * FROM Test;
