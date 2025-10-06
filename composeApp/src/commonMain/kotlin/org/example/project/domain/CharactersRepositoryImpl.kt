@@ -1,21 +1,18 @@
 package org.example.project.domain
 
-import org.example.project.Test
-import org.example.project.TestQueries
+import org.example.project.Characters
+import org.example.project.CharactersQueries
 import org.example.project.data.ApiService
-import org.example.project.data.Results
 
 class CharactersRepositoryImpl(
     private val apiService: ApiService,
-    private val resultsDao: TestQueries
+    private val characterqueries: CharactersQueries
 
 ) : CharactersRepository {
-    override suspend fun getAllCharacters(): List<Test> {
+    override suspend fun getAllCharacters(): List<Characters> {
         val remoteResults = apiService.getPosts().results
-
-        // Save to local database
         remoteResults.forEach { result ->
-            resultsDao.insertOrReplace(
+            characterqueries.insertOrReplace(
                 result.id?.toLong() ?: 0,
                 result.name,
                 result.status,
@@ -30,7 +27,10 @@ class CharactersRepositoryImpl(
 
             )
         }
-        return resultsDao.selectAll().executeAsList()
+        return characterqueries.selectAll().executeAsList()
+    }
 
+    override suspend fun getCharactersById(characterId : Long): List<Characters> {
+      return characterqueries.selectAllById(characterId).executeAsList()
     }
 }

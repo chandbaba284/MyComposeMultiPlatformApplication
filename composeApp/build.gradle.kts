@@ -59,10 +59,12 @@ kotlin {
                 implementation(libs.serialization.json)
                 implementation(libs.coil.compose)
                 implementation(libs.coil.network.ktor)
-                implementation("io.insert-koin:koin-core:3.5.3")
-                implementation("io.insert-koin:koin-compose:1.1.0")
                 implementation(libs.sqldelight.runtime)
                 implementation(libs.sqldelight.coroutines)
+                implementation(libs.koin.core)
+                implementation(libs.koin.compose)
+                implementation(libs.navigation.voygar)
+                implementation(libs.navigation.voygar.screen)
             }
         }
         val commonTest by getting {

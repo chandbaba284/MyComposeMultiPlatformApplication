@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">KotlinProject</string>
+    <string name="character_name">Name</string>
+    <string name="character_status">Status</string>
+    <string name="character_species">Species</string>
+    <string name="character_origin">Origin</string>
 </resources>

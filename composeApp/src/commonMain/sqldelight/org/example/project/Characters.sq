@@ -1,4 +1,4 @@
-CREATE TABLE Test (
+CREATE TABLE Characters (
     id INTEGER NOT NULL PRIMARY KEY,
     name TEXT,
     status TEXT,
@@ -13,9 +13,14 @@ CREATE TABLE Test (
 );
 
 insertOrReplace:
-REPLACE INTO Test(id, name, status, species, type, gender, origin, location, image, url, created)
+REPLACE INTO Characters(id, name, status, species, type, gender, origin, location, image, url, created)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 -- Query all results
 
 selectAll:
-SELECT * FROM Test;
+SELECT * FROM Characters;
+
+selectAllById:
+SELECT * FROM Characters WHERE id = ?;
+
+

@@ -15,6 +15,6 @@ val databaseModule = module {
     }
 
     single {
-        get<AppDatabase>().testQueries
+        get<AppDatabase>().charactersQueries
     }
 }
